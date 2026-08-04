@@ -13,7 +13,7 @@ import Input from '../components/Input'
 import ServiceSelect from '../components/ServiceSelect'
 import Sidebar from '../components/Sidebar'
 import TypeSelect from '../components/TypeSelect'
-import { useGetFile } from '../hooks/data/use-get-file'
+// import { useGetFile } from '../hooks/data/use-get-file'
 import { useGetHistory } from '../hooks/data/use-get-history'
 // import { useGetMachine } from '../hooks/data/use-get-machine'
 import { useUpdateHistory } from '../hooks/data/use-update-history'
@@ -33,10 +33,10 @@ const HistoryDetailsPage = () => {
 
   const { mutate: updateHistory } = useUpdateHistory(historyId)
   const { data: history } = useGetHistory(historyId, reset)
-  const { data: file } = useGetFile(
-    history?.file_service_report,
-    'service-report'
-  )
+  // const { data: file } = useGetFile(
+  //   history?.file_service_report,
+  //   'service-report'
+  // )
 
   // const { data: machine } = useGetMachine(history?.machine_id, reset)
 
@@ -76,15 +76,14 @@ const HistoryDetailsPage = () => {
     })
   }
 
-  const handleOpenServiceAgreement = (e) => {
-    e.preventDefault()
+  const handleOpenServiceAgreement = (file) => {
     if (file) {
       // Create a blob URL and open in new tab
-      const blobUrl = URL.createObjectURL(file)
-      window.open(blobUrl, '_blank')
+      // const blobUrl = URL.createObjectURL(file)
+      window.open(file.url, '_blank')
 
       // Optional: cleanup the URL after a delay
-      setTimeout(() => URL.revokeObjectURL(blobUrl), 100)
+      // setTimeout(() => URL.revokeObjectURL(blobUrl), 100)
     } else {
       toast.error('No Service Report file uploaded for this service.')
     }
@@ -243,16 +242,28 @@ const HistoryDetailsPage = () => {
 
             <div className="flex flex-col gap-2">
               <InputLabel htmlFor="service_report">Service Report</InputLabel>
-              <button
-                onClick={handleOpenServiceAgreement}
-                // href="http://localhost:8080/api/downloads"
-                // target="_blank"
-                // rel="noreferrer"
-              >
-                {history?.file_service_report
-                  ? history.file_service_report
-                  : 'No File Uploaded'}
-              </button>
+
+              {history?.files.length > 0
+                ? history.files.map((file, index) => (
+                    <div
+                      key={index}
+                      className="flex flex-col items-center gap-2 border border-dotted border-gray-300 p-2"
+                    >
+                      <button
+                        onClick={() => handleOpenServiceAgreement(file)}
+                        target="_blank"
+                        // rel="noreferrer"
+                      >
+                        {file.name}
+                        <img
+                          src={file.url}
+                          alt={file.name}
+                          className="max-h-screen max-w-full object-contain"
+                        />
+                      </button>
+                    </div>
+                  ))
+                : 'No Files Uploaded'}
             </div>
           </div>
 
