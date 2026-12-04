@@ -26,3 +26,12 @@ export const areaQueryKeys = {
 export const fileQueryKeys = {
   getFile: (fileName, originalSource) => ['file', fileName, originalSource],
 }
+
+export const checklistQueryKeys = {
+  getChecklists: () => ['checklists'],
+  getChecklist: (checklistId) => ['checklist', checklistId],
+}
+
+export const defectsQueryKeys = {
+  getDefects: () => ['defects'],
+}

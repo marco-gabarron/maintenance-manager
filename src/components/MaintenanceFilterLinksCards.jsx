@@ -1,7 +1,4 @@
 import MaintenanceFilterLinksCard from '../components/MaintenanceFilterLinksCard'
-// import { useGetAreas } from '../hooks/data/use-get-area'
-
-//Get areas from database
 
 const filters = [
   {

@@ -1,6 +1,7 @@
 import { useContext } from 'react'
 import { Navigate } from 'react-router-dom'
 
+import MaintenanceCFCards from '@/components/MaintenanceCFCards'
 import { AuthContext } from '@/contexts/AuthContext'
 
 import HeaderMaintenance from '../components/HeaderMaintenance'
@@ -25,6 +26,7 @@ function Maintenance() {
           logout={logout}
         />
         <MaintenanceAreaCards />
+        <MaintenanceCFCards />
         <MaintenanceFilterLinksCards />
       </div>
     </div>

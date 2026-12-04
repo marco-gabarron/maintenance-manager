@@ -15,3 +15,7 @@ export const historyMutationKeys = {
   update: (historyId) => ['update-history', historyId],
   delete: (historyId) => ['delete-history', historyId],
 }
+
+export const checklistMutationKeys = {
+  update: (checklistId) => ['update-checklist', checklistId],
+}

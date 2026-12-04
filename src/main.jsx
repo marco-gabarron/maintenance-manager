@@ -7,6 +7,9 @@ import { createBrowserRouter, RouterProvider } from 'react-router-dom'
 import { Toaster } from 'sonner'
 
 import { AuthContextProvider } from './contexts/auth'
+import ChecklistDetailsPage from './pages/ChecklistDetailsPage'
+import ChecklistHistoryPage from './pages/ChecklistHistoryPage'
+import DefectsHistoryPage from './pages/DefectsHistoryPage'
 import HistoryDetailsPage from './pages/HistoryDetailsPage.jsx'
 import HomePage from './pages/home'
 import MachineDetailsPage from './pages/MachineDetailsPage.jsx'
@@ -40,6 +43,18 @@ const router = createBrowserRouter([
   {
     path: '/machines/:filterKey',
     element: <MachinesFilteredPage />,
+  },
+  {
+    path: '/maintenance/checklists',
+    element: <ChecklistHistoryPage />,
+  },
+  {
+    path: '/maintenance/defects',
+    element: <DefectsHistoryPage />,
+  },
+  {
+    path: '/maintenance/checklist/:checklistId',
+    element: <ChecklistDetailsPage />,
   },
 ])
 

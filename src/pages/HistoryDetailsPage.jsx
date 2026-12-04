@@ -87,13 +87,6 @@ const HistoryDetailsPage = () => {
     } else {
       toast.error('No Service Report file uploaded for this service.')
     }
-
-    // if (history?.file_service_report) {
-    //   const fileUrl = `http://localhost:8080/api/downloads/${history.file_service_report}?originalSource=service-report`
-    //   window.open(fileUrl, '_blank')
-    // } else {
-    //   toast.error('No Service Report file uploaded for this service.')
-    // }
   }
 
   if (isInitializing) return null // or a loading spinner
