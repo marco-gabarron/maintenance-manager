@@ -18,6 +18,12 @@ const MaintenanceCFCards = () => {
           mainText={'Defects'}
           statusText={'Defects History'}
         />
+        <MaintenanceCFCard
+          key={'checklist-sets'}
+          filterKey={'checklist-sets'}
+          mainText={'C & F Sets'}
+          statusText={'Settings'}
+        />
       </div>
     </div>
   )

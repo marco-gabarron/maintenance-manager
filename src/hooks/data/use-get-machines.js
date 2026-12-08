@@ -7,8 +7,10 @@ export const useGetMachines = (areaId) => {
   return useQuery({
     queryKey: machineQueryKeys.getAllMachines(),
     queryFn: async () => {
-      const { data: areas } = await api.get(`/maintenance/machines/${areaId}`)
-      return areas
+      const { data: machines } = await api.get(
+        `/maintenance/machines/${areaId}`
+      )
+      return machines
     },
   })
 }

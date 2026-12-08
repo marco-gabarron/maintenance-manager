@@ -24,6 +24,7 @@ export const useUpdateMachine = (machineId) => {
           hours: data?.hours,
           mileage: data?.mileage,
           status: data?.status,
+          checklist_set_id: data?.checklist_set_id,
         }
       )
 

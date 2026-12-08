@@ -19,3 +19,17 @@ export const historyMutationKeys = {
 export const checklistMutationKeys = {
   update: (checklistId) => ['update-checklist', checklistId],
 }
+
+export const checklistSetMutationKeys = {
+  add: () => ['add-checklist-set'],
+  update: (checklistSetId) => ['update-checklist-set', checklistSetId],
+  delete: (checklistSetId) => ['delete-checklist-set', checklistSetId],
+}
+
+export const checklistSetQuestionsMutationKeys = {
+  add: () => ['add-checklist-set-questions'],
+}
+
+export const QuestionMutationKeys = {
+  add: () => ['add-question'],
+}

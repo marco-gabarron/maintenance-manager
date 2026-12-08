@@ -35,3 +35,15 @@ export const checklistQueryKeys = {
 export const defectsQueryKeys = {
   getDefects: () => ['defects'],
 }
+
+export const checklistSetQueryKeys = {
+  getAllChecklistSets: () => ['checklistSets'],
+  getChecklistSetDetails: (checklistSetId) => ['checklistSet', checklistSetId],
+}
+
+export const checklistSetQuestionsQueryKeys = {
+  getAllChecklistSetQuestions: (checklistSetId) => [
+    'checklistSetQuestions',
+    checklistSetId,
+  ],
+}

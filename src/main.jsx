@@ -9,6 +9,8 @@ import { Toaster } from 'sonner'
 import { AuthContextProvider } from './contexts/auth'
 import ChecklistDetailsPage from './pages/ChecklistDetailsPage'
 import ChecklistHistoryPage from './pages/ChecklistHistoryPage'
+import ChecklistSetDetailsPage from './pages/ChecklistSetDetailsPage'
+import ChecklistSetsPage from './pages/ChecklistSetsPage'
 import DefectsHistoryPage from './pages/DefectsHistoryPage'
 import HistoryDetailsPage from './pages/HistoryDetailsPage.jsx'
 import HomePage from './pages/home'
@@ -55,6 +57,14 @@ const router = createBrowserRouter([
   {
     path: '/maintenance/checklist/:checklistId',
     element: <ChecklistDetailsPage />,
+  },
+  {
+    path: '/maintenance/checklist-sets',
+    element: <ChecklistSetsPage />,
+  },
+  {
+    path: '/maintenance/checklist-set/:checklistSetId',
+    element: <ChecklistSetDetailsPage />,
   },
 ])
 

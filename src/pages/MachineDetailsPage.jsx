@@ -3,7 +3,9 @@ import { useForm } from 'react-hook-form'
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
 import { toast } from 'sonner'
 
+import ChecklistSetSelect from '@/components/ChecklistSetSelect'
 import { AuthContext } from '@/contexts/AuthContext'
+import { useGetChecklistSets } from '@/hooks/data/use-get-checklistsets'
 
 import { AddIcon, ArrowLeftIcon, ChevronRightIcon } from '../assets/icons'
 import AddHistoryDialog from '../components/AddHistoryDialog'
@@ -42,6 +44,7 @@ const MachineDetailsPage = () => {
   //   useDeleteHistory(machineId)
   const { data: machine } = useGetMachine(machineId, reset)
   const { data: histories } = useGetHistories(machineId)
+  const { data: checklistSets } = useGetChecklistSets()
   const { data: file } = useGetFile(
     machine?.file_service_agreement,
     'service-agreement'
@@ -229,7 +232,7 @@ const MachineDetailsPage = () => {
             <ServiceFrequencySelect
               // value={task?.time}
               {...register('service_frequency', {
-                required: 'Please fill Area',
+                required: 'Please fill Frequency',
               })}
             />
 
@@ -267,6 +270,12 @@ const MachineDetailsPage = () => {
             </div>
             <div>
               <PlantSelect {...register('plant', { required: true })} />
+            </div>
+            <div>
+              <ChecklistSetSelect
+                checklistsets={checklistSets}
+                {...register('checklist_set_id', { required: true })}
+              />
             </div>
             <div>
               <StatusSelect

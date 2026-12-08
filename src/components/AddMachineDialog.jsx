@@ -7,10 +7,13 @@ import { useForm } from 'react-hook-form'
 import { CSSTransition } from 'react-transition-group'
 import { toast } from 'sonner'
 
+import { useGetChecklistSets } from '@/hooks/data/use-get-checklistsets'
+
 import { LoaderIcon } from '../assets/icons'
 import { useAddMachine } from '../hooks/data/use-add-machine'
 // import { api } from '../lib/axios'
 import Button from './Button'
+import ChecklistSetSelect from './ChecklistSetSelect'
 import Input from './Input'
 import InputLabel from './InputLabel'
 import PlantSelect from './PlantSelect'
@@ -19,11 +22,12 @@ import StatusSelect from './StatusSelect'
 
 const AddMachineDialog = ({ isOpen, handleClose, area, areaId }) => {
   const { mutate } = useAddMachine()
+  const { data: checklistSets } = useGetChecklistSets()
   const [selectedFile, setSelectedFile] = useState(null)
 
-  const handleFileChange = (event) => {
-    setSelectedFile(event.target.files[0])
-  }
+  // const handleFileChange = (event) => {
+  //   setSelectedFile(event.target.files[0])
+  // }
 
   const {
     register,
@@ -43,6 +47,7 @@ const AddMachineDialog = ({ isOpen, handleClose, area, areaId }) => {
       hours: '',
       mileage: '',
       status: 'active',
+      checklist_set_id: 1,
     },
   })
 
@@ -64,6 +69,7 @@ const AddMachineDialog = ({ isOpen, handleClose, area, areaId }) => {
     formData.append('service_frequency', data?.service_frequency)
     formData.append('hours', parseInt(data?.hours))
     formData.append('mileage', parseInt(data?.mileage))
+    formData.append('checklist_set_id', parseInt(data?.checklist_set_id))
     formData.append('status', data?.status)
 
     // Add file if selected
@@ -86,6 +92,7 @@ const AddMachineDialog = ({ isOpen, handleClose, area, areaId }) => {
           hours: '',
           mileage: '',
           status: 'active',
+          checklist_set_id: 1,
         })
         setSelectedFile(null)
       },
@@ -114,6 +121,7 @@ const AddMachineDialog = ({ isOpen, handleClose, area, areaId }) => {
       hours: '',
       mileage: '',
       status: 'active',
+      checklist_set_id: 1,
     })
     handleClose()
   }
@@ -255,7 +263,11 @@ const AddMachineDialog = ({ isOpen, handleClose, area, areaId }) => {
                     disabled={isLoading}
                     {...register('mileage', { required: false })}
                   />
-
+                  <ChecklistSetSelect
+                    checklistsets={checklistSets}
+                    disabled={isLoading}
+                    {...register('checklist_set_id', { required: true })}
+                  />
                   <StatusSelect
                     disabled={isLoading}
                     {...register('status', { required: true })}
@@ -269,7 +281,8 @@ const AddMachineDialog = ({ isOpen, handleClose, area, areaId }) => {
                       {...register('brake_test', { required: false })}
                     />
                   </div>
-                  <div className="grid items-center gap-3">
+
+                  {/* <div className="grid items-center gap-3">
                     <InputLabel htmlFor="uploadFile">
                       Service Agreement File
                     </InputLabel>
@@ -280,7 +293,7 @@ const AddMachineDialog = ({ isOpen, handleClose, area, areaId }) => {
                       disabled={isLoading}
                       accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"
                     />
-                  </div>
+                  </div> */}
                 </div>
 
                 <div className="mt-3 grid grid-cols-2 gap-3">
